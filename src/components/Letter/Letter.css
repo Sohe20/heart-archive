@@ -1,0 +1,293 @@
+
+.letter-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 45px 20px 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.letter-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: #8f183d;
+  filter: blur(130px);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.letter-paper {
+  width: 100%;
+  max-width: 430px;
+  position: relative;
+  z-index: 1;
+
+  background: linear-gradient(
+    145deg,
+    #fff4f3,
+    #f0dce0
+  );
+
+  color: #48202e;
+  padding: 35px 27px;
+  border-radius: 5px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 35px rgba(196, 45, 91, 0.12);
+
+  font-family: var(--font-persian);
+}
+
+.letter-decoration {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.letter-decoration span {
+  color: #a52c51;
+  font-size: 25px;
+  text-shadow: 0 0 15px rgba(165, 44, 81, 0.3);
+}
+
+.letter-date {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #a17b87;
+  margin-bottom: 23px;
+}
+
+.letter-title {
+  font-size: 30px;
+  font-weight: 600;
+  color: #6d1938;
+  text-align: center;
+}
+
+.letter-divider {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+  color: #bd5574;
+}
+
+.letter-intro {
+  font-size: 15px;
+  font-weight: 600;
+  color: #70243c;
+  text-align: right;
+  margin-bottom: 18px;
+}
+
+.letter-content {
+  font-family: var(--font-persian);
+  font-size: 13px;
+  line-height: 2.5;
+  font-weight: 400;
+  color: #573744;
+
+  direction: rtl;
+  text-align: right;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+
+  min-height: 300px;
+}
+
+.typing-cursor {
+  color: #b12c58;
+  animation: cursorBlink 0.7s infinite;
+  font-weight: bold;
+}
+
+.letter-signature {
+  margin-top: 25px;
+  text-align: right;
+  animation: signatureAppear 1s ease both;
+}
+
+.letter-signature p {
+  font-size: 14px;
+  color: #916775;
+}
+
+.letter-signature h2 {
+  margin-top: 8px;
+  font-size: 27px;
+  color: #8e2047;
+  font-weight: 600;
+}
+
+.letter-signature h2 span {
+  color: #c42d5b;
+  font-size: 20px;
+}
+
+.letter-final-quote {
+  direction: ltr;
+  text-align: center;
+  font-family: var(--font-primary);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #8e2047;
+  border-top: 1px solid #dfc0c9;
+  margin-top: 25px;
+  padding-top: 20px;
+}
+
+.letter-next-button {
+  position: relative;
+  z-index: 2;
+  margin-top: 30px;
+  padding: 15px 25px;
+  border-radius: 50px;
+  border: 1px solid rgba(217, 66, 111, 0.5);
+
+  background: linear-gradient(
+    135deg,
+    #6d1738,
+    #3d1025
+  );
+
+  color: #f7e9ed;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  font-family: var(--font-persian);
+  font-size: 13px;
+
+  animation: signatureAppear 0.8s ease both;
+}
+
+.letter-next-button span {
+  color: #f08ba7;
+  font-size: 18px;
+}
+
+.letter-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 30px;
+  color: var(--color-text-muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-align: center;
+  direction: ltr;
+}
+
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes signatureAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 380px) {
+  .letter-paper {
+    padding: 28px 20px;
+  }
+
+  .letter-content {
+    font-size: 12px;
+    line-height: 2.3;
+  }
+
+  .letter-title {
+    font-size: 26px;
+  }
+}
+
+
+/* Mobile Letter Scroll Fix */
+@media (max-width: 768px) {
+  .letter-section {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+
+    justify-content: flex-start;
+
+    overflow: visible;
+
+    padding: 35px 16px 40px;
+  }
+
+  .letter-paper {
+    width: 100%;
+    max-width: 430px;
+    flex-shrink: 0;
+  }
+
+  .letter-content {
+    min-height: auto;
+    overflow: visible;
+    line-height: 2.4;
+    overflow-wrap: anywhere;
+  }
+
+  .letter-next-button {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+
+  .letter-footer {
+    margin-top: 20px;
+    margin-bottom: 15px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  .letter-section {
+    padding: 25px 12px 35px;
+  }
+
+  .letter-paper {
+    padding: 28px 20px;
+  }
+
+  .letter-content {
+    font-size: 12px;
+    line-height: 2.3;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .letter-section {
+    height: auto;
+    min-height: 100dvh;
+    justify-content: flex-start;
+    overflow: visible;
+    padding-bottom: 60px;
+  }
+
+  .letter-next-button {
+    position: relative;
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    margin: 30px auto 15px;
+    flex-shrink: 0;
+  }
+}

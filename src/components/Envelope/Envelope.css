@@ -1,0 +1,215 @@
+.envelope-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  overflow: hidden;
+}
+
+.envelope-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.envelope-heading p {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--color-text-muted);
+  margin-bottom: 15px;
+}
+
+.envelope-heading h2 {
+  font-size: 28px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-text-primary);
+}
+
+.envelope-wrapper {
+  width: min(320px, 85vw);
+  aspect-ratio: 1.45;
+  background: transparent;
+  perspective: 1000px;
+  position: relative;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #6d1738, #3d1025);
+  border-radius: 5px;
+  z-index: 1;
+}
+
+.envelope-letter {
+  position: absolute;
+  width: 86%;
+  height: 90%;
+  left: 7%;
+  top: 5%;
+  background: linear-gradient(145deg, #f7e9ed, #e8cbd3);
+  border-radius: 3px;
+  z-index: 2;
+  transform: translateY(0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+}
+
+.letter-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  color: #68203b;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.letter-heart {
+  color: #a51d4b;
+  font-size: 22px;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  background: linear-gradient(145deg, #8e2047, #5a122d);
+
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* مثلث‌های قدیمی دیگر لازم نیستند */
+.envelope-left,
+.envelope-right,
+.envelope-bottom {
+  display: none;
+}
+
+.envelope-left {
+  position: absolute;
+  inset: 0;
+  background: #65152f;
+  clip-path: polygon(0 0, 52% 50%, 0 100%);
+}
+
+.envelope-right {
+  position: absolute;
+  inset: 0;
+  background: #781b3c;
+  clip-path: polygon(100% 0, 48% 50%, 100% 100%);
+}
+
+.envelope-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #9a244d, #5a122d);
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  background: linear-gradient(160deg, #b12c58, #741735);
+
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+
+  transform-origin: top center;
+  backface-visibility: hidden;
+}
+
+.envelope-seal {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f07998, #9e1d45 70%);
+  border: 2px solid rgba(255, 190, 205, 0.5);
+  color: #ffe4eb;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  box-shadow: 0 0 25px rgba(196, 45, 91, 0.4);
+}
+
+.envelope-letter {
+  z-index: 2;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.envelope-seal {
+  z-index: 6;
+}
+
+.envelope-hint {
+  margin-top: 55px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.letter-continue {
+  margin-top: 25px;
+  padding: 14px 26px;
+  border: 1px solid rgba(217, 66, 111, 0.5);
+  border-radius: 50px;
+  background: #481329;
+  color: #f7e9ed;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  animation: continueAppear 0.7s ease both;
+}
+
+.letter-continue span {
+  color: #f08ba7;
+  font-size: 18px;
+}
+
+@keyframes continueAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 380px) {
+  .envelope-heading {
+    margin-bottom: 50px;
+  }
+
+  .envelope-heading h2 {
+    font-size: 24px;
+  }
+}

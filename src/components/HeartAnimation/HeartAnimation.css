@@ -1,0 +1,163 @@
+
+.heart-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 35px 20px;
+  background: #0b080a;
+  opacity: 0;
+}
+
+.heart-background-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+
+  background: #b51e50;
+  filter: blur(130px);
+  opacity: 0.2;
+
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+}
+
+.heart-container {
+  width: 100%;
+  max-width: 430px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  position: relative;
+  z-index: 1;
+}
+
+.particle-heart {
+  width: min(85vw, 340px);
+  height: auto;
+  overflow: visible;
+
+  filter: drop-shadow(
+    0 0 12px rgba(255, 40, 100, 0.35)
+  );
+}
+
+.heart-particle {
+  will-change: transform, opacity;
+}
+
+.heart-message {
+  text-align: center;
+  margin-top: 15px;
+  opacity: 0;
+}
+
+.heart-subtitle {
+  color: #94747e;
+  font-size: 9px;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+.heart-message h1 {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: clamp(24px, 7vw, 34px);
+  line-height: 1.4;
+  color: #f7e9ed;
+  letter-spacing: 1px;
+}
+
+.heart-message h1 span {
+  color: #f05b87;
+  font-style: italic;
+  text-shadow: 0 0 20px rgba(240, 91, 135, 0.3);
+}
+
+.heart-description {
+  margin-top: 18px;
+  color: #bfa7ae;
+  font-family: var(--font-primary);
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.heart-continue {
+  position: relative;
+  z-index: 2;
+
+  margin-top: 35px;
+  padding: 15px 27px;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  border: 1px solid rgba(217, 66, 111, 0.5);
+  border-radius: 50px;
+
+  background: linear-gradient(
+    135deg,
+    #6d1738,
+    #3d1025
+  );
+
+  color: #f7e9ed;
+  font-size: 13px;
+
+  animation: heartButtonAppear 0.8s ease both;
+}
+
+.heart-continue span {
+  color: #f08ba7;
+  font-size: 18px;
+}
+
+.heart-continue:active {
+  transform: scale(0.96);
+}
+
+@keyframes heartButtonAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 380px) {
+  .particle-heart {
+    width: 78vw;
+  }
+
+  .heart-message h1 {
+    font-size: 25px;
+  }
+
+  .heart-description {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-continue {
+    animation: none;
+  }
+}

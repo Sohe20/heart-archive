@@ -1,0 +1,46 @@
+
+:root {
+  /* Background */
+  --color-bg-primary: #0B080A;
+  --color-bg-secondary: #160D12;
+  --color-bg-card: #211219;
+
+  /* Primary Colors */
+  --color-primary: #8F183D;
+  --color-primary-light: #C42D5B;
+  --color-primary-dark: #4B1029;
+
+  /* Text Colors */
+  --color-text-primary: #F7E9ED;
+  --color-text-secondary: #BFA7AE;
+  --color-text-muted: #806D74;
+
+  /* Effects */
+  --color-glow: rgba(196, 45, 91, 0.35);
+  --color-border: rgba(255, 255, 255, 0.08);
+
+  /* Typography */
+  --font-primary: "Playfair Display", serif;
+  --font-persian: "Vazirmatn", sans-serif;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.4s ease;
+
+  /* Responsive Spacing */
+  --page-padding: clamp(16px, 5vw, 48px);
+  --section-spacing: clamp(40px, 8vw, 90px);
+
+  /* Shadows */
+  --shadow-card: 0 15px 45px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 30px var(--color-glow);
+
+  /* Layout */
+  --container-width: 1200px;
+}

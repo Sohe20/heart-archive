@@ -1,0 +1,147 @@
+
+.welcome {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 30px 24px;
+  overflow: hidden;
+}
+
+.welcome-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  background: var(--color-primary);
+  filter: blur(130px);
+  opacity: 0.22;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.welcome-heart {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(196, 45, 91, 0.35);
+  border-radius: 50%;
+  margin-bottom: 38px;
+  box-shadow: 0 0 35px var(--color-glow);
+  animation: heartPulse 2s infinite ease-in-out;
+}
+
+.welcome-heart span {
+  color: #D9426F;
+  font-size: 32px;
+  text-shadow: 0 0 20px #D9426F;
+}
+
+.welcome-subtitle {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.welcome-title {
+  font-size: clamp(42px, 12vw, 58px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.welcome-title span {
+  color: #D9426F;
+  font-style: italic;
+}
+
+.welcome-description {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  margin-top: 24px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+.welcome-button {
+  margin-top: 48px;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 1px solid rgba(217, 66, 111, 0.5);
+  border-radius: 50px;
+  background: linear-gradient(
+    135deg,
+    #6D1738,
+    #3D1025
+  );
+  color: #F7E9ED;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 25px rgba(143, 24, 61, 0.2);
+}
+
+.welcome-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px var(--color-glow);
+}
+
+.welcome-button:active {
+  transform: scale(0.96);
+}
+
+.button-arrow {
+  font-size: 18px;
+  color: #F08BA7;
+}
+
+.welcome-footer {
+  position: absolute;
+  top: calc(100dvh - 45px);
+  color: var(--color-text-muted);
+  font-size: 9px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+@keyframes heartPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 25px var(--color-glow);
+  }
+
+  50% {
+    transform: scale(1.09);
+    box-shadow: 0 0 45px var(--color-glow);
+  }
+}
+
+@media (max-width: 360px) {
+  .welcome-title {
+    font-size: 42px;
+  }
+
+  .welcome-description {
+    font-size: 12px;
+  }
+}
